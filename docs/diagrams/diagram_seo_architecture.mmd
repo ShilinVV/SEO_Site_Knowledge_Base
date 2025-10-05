@@ -1,0 +1,97 @@
+graph TB
+    subgraph "USER & SEARCH ENGINES"
+        User[👤 Пользователь]
+        GoogleBot[🤖 Googlebot]
+        YandexBot[🤖 YandexBot]
+    end
+    
+    subgraph "CDN & EDGE LAYER"
+        CDN[CDN / Edge Network<br/>- Cloudflare<br/>- Vercel Edge<br/>- AWS CloudFront]
+        Cache[Edge Cache<br/>Статический контент<br/>Изображения, CSS, JS]
+    end
+    
+    subgraph "WEB SERVER LAYER"
+        WebServer[Web Server<br/>- Nginx<br/>- Node.js Server<br/>- Vercel Functions]
+        SSREngine[SSR Engine<br/>Серверный рендеринг<br/>для динамических страниц]
+        StaticFiles[Static Files<br/>Pre-rendered HTML<br/>SSG/ISR страницы]
+    end
+    
+    subgraph "APPLICATION LAYER"
+        App[Next.js / Nuxt / Astro<br/>Application]
+        Router[Routing Layer<br/>URL Management]
+        SEOMiddleware[SEO Middleware<br/>- Meta tags<br/>- Canonical URLs<br/>- Redirects<br/>- Sitemap generation]
+    end
+    
+    subgraph "DATA LAYER"
+        CMS[Headless CMS<br/>Strapi / Contentful]
+        Database[(Database<br/>PostgreSQL / MongoDB)]
+        ExternalAPI[External APIs<br/>Third-party data]
+    end
+    
+    subgraph "SEO COMPONENTS"
+        Metadata[Metadata Manager<br/>- Dynamic titles<br/>- Meta descriptions<br/>- OG tags<br/>- Twitter cards]
+        StructuredData[Structured Data<br/>JSON-LD Generator<br/>Schema.org]
+        Sitemap[Sitemap Generator<br/>- XML Sitemap<br/>- Image Sitemap<br/>- Video Sitemap]
+        RobotsTxt[robots.txt<br/>Crawl management]
+    end
+    
+    subgraph "MONITORING & ANALYTICS"
+        GSC[Google Search Console<br/>Indexing & Performance]
+        YandexWM[Яндекс.Вебмастер<br/>Indexing & ICS]
+        Analytics[Analytics<br/>GA4 / Яндекс.Метрика]
+        Performance[Performance Monitoring<br/>Core Web Vitals<br/>Lighthouse CI]
+    end
+    
+    User --> CDN
+    GoogleBot --> CDN
+    YandexBot --> CDN
+    
+    CDN --> Cache
+    Cache -.Cache Hit.-> User
+    Cache -.Cache Miss.-> WebServer
+    
+    CDN --> WebServer
+    WebServer --> StaticFiles
+    WebServer --> SSREngine
+    
+    StaticFiles -.Pre-rendered.-> User
+    SSREngine --> App
+    
+    App --> Router
+    Router --> SEOMiddleware
+    SEOMiddleware --> Metadata
+    SEOMiddleware --> StructuredData
+    SEOMiddleware --> Sitemap
+    SEOMiddleware --> RobotsTxt
+    
+    App --> CMS
+    App --> Database
+    App --> ExternalAPI
+    
+    CMS --> Database
+    
+    Metadata -.Inject.-> SSREngine
+    StructuredData -.Inject.-> SSREngine
+    
+    Sitemap -.Generate.-> StaticFiles
+    RobotsTxt -.Generate.-> StaticFiles
+    
+    WebServer -.Report.-> GSC
+    WebServer -.Report.-> YandexWM
+    WebServer -.Track.-> Analytics
+    WebServer -.Monitor.-> Performance
+    
+    GoogleBot -.Crawl.-> RobotsTxt
+    GoogleBot -.Crawl.-> Sitemap
+    YandexBot -.Crawl.-> RobotsTxt
+    YandexBot -.Crawl.-> Sitemap
+    
+    style User fill:#4caf50,color:#fff
+    style GoogleBot fill:#4285f4,color:#fff
+    style YandexBot fill:#fc0,color:#000
+    style CDN fill:#ff9800,color:#fff
+    style SSREngine fill:#2196f3,color:#fff
+    style StaticFiles fill:#4caf50,color:#fff
+    style SEOMiddleware fill:#9c27b0,color:#fff
+    style GSC fill:#4285f4,color:#fff
+    style YandexWM fill:#fc0,color:#000

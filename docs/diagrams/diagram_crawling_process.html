@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Процесс краулинга и индексации</title>
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({ startOnLoad: true, theme: 'default' });
+    </script>
+</head>
+<body>
+    <div class="mermaid">
+graph TD
+    Start([Поисковый бот начинает краулинг]) --> CheckRobots{Проверка robots.txt}
+    
+    CheckRobots -->|Разрешено| FetchPage[Загрузка HTML страницы]
+    CheckRobots -->|Запрещено| Blocked[Страница заблокирована<br/>URL может попасть в индекс<br/>без описания]
+    
+    FetchPage --> CheckStatus{Проверка HTTP кода}
+    
+    CheckStatus -->|200 OK| RenderPage[Рендеринг страницы]
+    CheckStatus -->|301/302| FollowRedirect[Следование редиректу]
+    CheckStatus -->|404| NotFound[Страница не найдена<br/>Удаление из индекса]
+    CheckStatus -->|500/503| ServerError[Ошибка сервера<br/>Повторная попытка позже]
+    
+    FollowRedirect --> CheckRedirectChain{Цепочка<br/>редиректов?}
+    CheckRedirectChain -->|Да, > 3| RedirectWarning[Предупреждение:<br/>Длинная цепочка]
+    CheckRedirectChain -->|Нет| FetchPage
+    
+    RenderPage --> ExecuteJS[Выполнение JavaScript<br/>если необходимо]
+    ExecuteJS --> ExtractContent[Извлечение контента]
+    
+    ExtractContent --> ParseMeta[Парсинг метаданных:<br/>- Title<br/>- Meta Description<br/>- Canonical URL<br/>- Hreflang<br/>- Meta Robots]
+    
+    ParseMeta --> CheckNoindex{Meta Robots<br/>noindex?}
+    CheckNoindex -->|Да| NoIndex[Страница НЕ индексируется<br/>Ссылки следуются]
+    CheckNoindex -->|Нет| ParseStructured[Парсинг структурированных<br/>данных JSON-LD]
+    
+    ParseStructured --> ExtractLinks[Извлечение ссылок:<br/>- Внутренние<br/>- Внешние]
+    
+    ExtractLinks --> AnalyzeContent[Анализ контента:<br/>- Заголовки H1-H6<br/>- Текст<br/>- Изображения<br/>- Видео]
+    
+    AnalyzeContent --> CheckQuality{Проверка качества<br/>контента}
+    
+    CheckQuality -->|Высокое качество| AddToIndex[Добавление в индекс<br/>поисковой системы]
+    CheckQuality -->|Низкое качество| LowQuality[Низкий приоритет<br/>или исключение]
+    CheckQuality -->|Дубликат| Duplicate[Определение канонической<br/>версии]
+    
+    AddToIndex --> UpdateSitemap[Обновление данных<br/>из Sitemap]
+    UpdateSitemap --> CalculateRank[Расчет ранжирования:<br/>- Релевантность<br/>- Авторитетность<br/>- Core Web Vitals<br/>- Обратные ссылки]
+    
+    CalculateRank --> QueueNewLinks[Добавление новых ссылок<br/>в очередь краулинга]
+    QueueNewLinks --> End([Завершение обработки<br/>страницы])
+    
+    Blocked --> End
+    NotFound --> End
+    ServerError --> End
+    NoIndex --> ExtractLinks
+    LowQuality --> End
+    Duplicate --> End
+    RedirectWarning --> FetchPage
+    
+    style Start fill:#e1f5e1
+    style End fill:#ffe1e1
+    style AddToIndex fill:#c8e6c9
+    style Blocked fill:#ffcdd2
+    style NotFound fill:#ffcdd2
+    style ServerError fill:#ffcdd2
+    style NoIndex fill:#fff9c4
+    style LowQuality fill:#ffecb3
+    style Duplicate fill:#ffecb3
+    </div>
+</body>
+</html>

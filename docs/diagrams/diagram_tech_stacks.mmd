@@ -1,0 +1,91 @@
+graph TB
+    subgraph "FRONTEND FRAMEWORKS"
+        NextJS[Next.js<br/>⭐⭐⭐⭐⭐<br/>SSR/SSG/ISR<br/>React-based]
+        Nuxt[Nuxt.js<br/>⭐⭐⭐⭐⭐<br/>SSR/SSG<br/>Vue-based]
+        Astro[Astro<br/>⭐⭐⭐⭐⭐<br/>Zero JS by default<br/>Multi-framework]
+        Gatsby[Gatsby<br/>⭐⭐⭐⭐<br/>SSG<br/>React-based]
+        SvelteKit[SvelteKit<br/>⭐⭐⭐⭐<br/>SSR/SSG<br/>Svelte-based]
+    end
+    
+    subgraph "RENDERING STRATEGIES"
+        SSG[Static Site Generation<br/>Лучшее для SEO<br/>Быстрая загрузка]
+        SSR[Server-Side Rendering<br/>Отлично для SEO<br/>Динамический контент]
+        ISR[Incremental Static<br/>Regeneration<br/>Масштабируемость]
+        CSR[Client-Side Rendering<br/>Плохо для SEO<br/>Только для приватных страниц]
+    end
+    
+    subgraph "HEADLESS CMS"
+        Strapi[Strapi<br/>Open Source<br/>Гибкий]
+        Contentful[Contentful<br/>Enterprise<br/>Managed]
+        Sanity[Sanity<br/>Real-time<br/>Structured]
+        WordPress[WordPress Headless<br/>Популярный<br/>Большая экосистема]
+    end
+    
+    subgraph "BACKEND & API"
+        NodeJS[Node.js + Express<br/>JavaScript backend]
+        Python[Python + FastAPI/Flask<br/>ML/AI интеграция]
+        Go[Go<br/>Высокая производительность]
+        GraphQL[GraphQL<br/>Гибкие запросы]
+        REST[REST API<br/>Стандартный подход]
+    end
+    
+    subgraph "DATABASES"
+        PostgreSQL[PostgreSQL<br/>Реляционная<br/>Надежная]
+        MongoDB[MongoDB<br/>NoSQL<br/>Гибкая схема]
+        MySQL[MySQL<br/>Реляционная<br/>Популярная]
+    end
+    
+    subgraph "HOSTING & CDN"
+        Vercel[Vercel<br/>Оптимизирован для Next.js<br/>Edge Network]
+        Netlify[Netlify<br/>JAMstack<br/>Автоматический деплой]
+        CloudFlare[Cloudflare Pages<br/>CDN + Hosting<br/>DDoS защита]
+        AWS[AWS<br/>S3 + CloudFront<br/>Масштабируемость]
+    end
+    
+    subgraph "SEO TOOLS INTEGRATION"
+        Analytics[Google Analytics 4<br/>Яндекс.Метрика]
+        SearchConsole[Google Search Console<br/>Яндекс.Вебмастер]
+        TagManager[Google Tag Manager<br/>Управление тегами]
+    end
+    
+    NextJS --> SSG
+    NextJS --> SSR
+    NextJS --> ISR
+    Nuxt --> SSG
+    Nuxt --> SSR
+    Astro --> SSG
+    Gatsby --> SSG
+    SvelteKit --> SSG
+    SvelteKit --> SSR
+    
+    SSG --> Vercel
+    SSR --> Vercel
+    ISR --> Vercel
+    SSG --> Netlify
+    SSG --> CloudFlare
+    
+    NextJS -.API.-> NodeJS
+    Nuxt -.API.-> NodeJS
+    NextJS -.CMS.-> Strapi
+    NextJS -.CMS.-> Contentful
+    Nuxt -.CMS.-> Strapi
+    
+    NodeJS --> PostgreSQL
+    NodeJS --> MongoDB
+    Python --> PostgreSQL
+    
+    Vercel --> Analytics
+    Netlify --> Analytics
+    CloudFlare --> Analytics
+    
+    Vercel --> SearchConsole
+    Netlify --> SearchConsole
+    
+    style NextJS fill:#61dafb,stroke:#333,stroke-width:3px
+    style Astro fill:#ff5d01,color:#fff
+    style SSG fill:#4caf50,color:#fff
+    style SSR fill:#2196f3,color:#fff
+    style ISR fill:#9c27b0,color:#fff
+    style CSR fill:#f44336,color:#fff
+    style Vercel fill:#000,color:#fff
+    style SearchConsole fill:#4285f4,color:#fff

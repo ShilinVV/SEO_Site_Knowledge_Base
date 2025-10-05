@@ -1,0 +1,79 @@
+graph TD
+    Start([Начало технического<br/>SEO аудита]) --> Preparation[Этап 1: Подготовка<br/>⏱️ 1-2 часа]
+    
+    Preparation --> PrepSteps[📋 Подготовительные шаги:<br/>✓ Доступ к GSC<br/>✓ Доступ к Analytics<br/>✓ Доступ к серверу<br/>✓ Список приоритетных страниц]
+    
+    PrepSteps --> Crawling[Этап 2: Краулинг<br/>⏱️ 2-24 часа]
+    
+    Crawling --> CrawlTools{Выбор инструмента}
+    CrawlTools -->|Малый сайт| ScreamingFrog[Screaming Frog<br/>< 100K страниц]
+    CrawlTools -->|Большой сайт| JetOctopus[JetOctopus / DeepCrawl<br/>> 100K страниц]
+    
+    ScreamingFrog --> CrawlComplete[✓ Краулинг завершен<br/>Экспорт данных]
+    JetOctopus --> CrawlComplete
+    
+    CrawlComplete --> Analysis[Этап 3: Анализ<br/>⏱️ 4-8 часов]
+    
+    Analysis --> IndexingCheck[1️⃣ Проверка индексации]
+    IndexingCheck --> IndexingTasks[• Сравнение GSC с краулингом<br/>• Проблемы индексации<br/>• Orphan pages<br/>• Sitemap coverage]
+    
+    IndexingTasks --> TechnicalCheck[2️⃣ Технические проблемы]
+    TechnicalCheck --> TechnicalTasks[• HTTP коды 404, 500<br/>• Редиректы 301/302<br/>• Цепочки редиректов<br/>• Canonical URLs<br/>• Дубликаты контента]
+    
+    TechnicalTasks --> OnPageCheck[3️⃣ On-Page SEO]
+    OnPageCheck --> OnPageTasks[• Title tags<br/>• Meta descriptions<br/>• H1-H6 структура<br/>• Дубликаты заголовков<br/>• Тонкий контент<br/>• Internal linking]
+    
+    OnPageTasks --> PerformanceCheck[4️⃣ Производительность]
+    PerformanceCheck --> PerformanceTasks[• Core Web Vitals<br/>  - LCP<br/>  - INP<br/>  - CLS<br/>• Размер страниц<br/>• Время загрузки<br/>• Количество запросов]
+    
+    PerformanceTasks --> StructuredDataCheck[5️⃣ Структурированные данные]
+    StructuredDataCheck --> StructuredDataTasks[• Наличие JSON-LD<br/>• Валидация Schema.org<br/>• Rich Results eligibility<br/>• Ошибки разметки]
+    
+    StructuredDataTasks --> MobileCheck[6️⃣ Мобильная версия]
+    MobileCheck --> MobileTasks[• Адаптивность<br/>• Mobile-first indexing<br/>• Touch elements<br/>• Viewport<br/>• Font sizes]
+    
+    MobileTasks --> SecurityCheck[7️⃣ Безопасность]
+    SecurityCheck --> SecurityTasks[• HTTPS<br/>• Mixed content<br/>• Security headers<br/>• SSL certificate]
+    
+    SecurityTasks --> Prioritization[Этап 4: Приоритизация<br/>⏱️ 2-4 часа]
+    
+    Prioritization --> PriorityLevels{Уровень приоритета}
+    
+    PriorityLevels --> Critical[🔴 Критический<br/>Блокирует индексацию:<br/>• 500 ошибки<br/>• Блокировка в robots.txt<br/>• Noindex на важных страницах<br/>• Broken sitemap]
+    
+    PriorityLevels --> High[🟠 Высокий<br/>Влияет на ранжирование:<br/>• 404 на важных страницах<br/>• Дубликаты без canonical<br/>• Плохие Core Web Vitals<br/>• Отсутствие структурированных данных]
+    
+    PriorityLevels --> Medium[🟡 Средний<br/>Улучшения:<br/>• Оптимизация title/meta<br/>• Улучшение H-структуры<br/>• Internal linking<br/>• Image optimization]
+    
+    PriorityLevels --> Low[🟢 Низкий<br/>Оптимизации:<br/>• Минификация CSS/JS<br/>• Дополнительная разметка<br/>• Микрооптимизации]
+    
+    Critical --> Report[Этап 5: Отчет<br/>⏱️ 4-8 часов]
+    High --> Report
+    Medium --> Report
+    Low --> Report
+    
+    Report --> ReportSections[📄 Разделы отчета:<br/>1. Executive Summary<br/>2. Критические проблемы<br/>3. Детальные находки<br/>4. Приоритизированный план<br/>5. Timeline<br/>6. Ожидаемые результаты]
+    
+    ReportSections --> Implementation[Этап 6: Внедрение<br/>⏱️ Зависит от объема]
+    
+    Implementation --> ImplementSteps[🔧 Внедрение исправлений:<br/>- Критические немедленно<br/>- Высокий приоритет 1-2 недели<br/>- Средний приоритет 1 месяц<br/>- Низкий приоритет 2-3 месяца]
+    
+    ImplementSteps --> Monitoring[Этап 7: Мониторинг<br/>⏱️ Постоянно]
+    
+    Monitoring --> MonitoringTasks[📊 Мониторинг:<br/>- Еженедельная проверка GSC<br/>- Ежемесячный краулинг<br/>- Core Web Vitals tracking<br/>- Position tracking<br/>- Traffic analysis]
+    
+    MonitoringTasks --> ReviewCycle{Цикл проверки}
+    ReviewCycle -->|Ежемесячно| MonthlyCrawl[Повторный краулинг<br/>Сравнение с предыдущим]
+    ReviewCycle -->|Ежеквартально| QuarterlyAudit[Полный аудит<br/>Обновление стратегии]
+    
+    MonthlyCrawl --> End([Непрерывный процесс<br/>оптимизации])
+    QuarterlyAudit --> End
+    
+    style Start fill:#e1f5e1
+    style End fill:#e1f5e1
+    style Critical fill:#ffcdd2,color:#000
+    style High fill:#ffe0b2,color:#000
+    style Medium fill:#fff9c4,color:#000
+    style Low fill:#c8e6c9,color:#000
+    style Report fill:#bbdefb
+    style Monitoring fill:#c8e6c9

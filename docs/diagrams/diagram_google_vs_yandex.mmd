@@ -1,0 +1,65 @@
+graph TB
+    subgraph Google["Google Алгоритмы 2024-2025"]
+        G1[Core Updates]
+        G2[Spam Updates]
+        G3[E-E-A-T система]
+        G4[Core Web Vitals]
+        G5[AI Overviews]
+        G6[MUM модель]
+        G7[Helpful Content]
+        G8[Site Reputation Policy]
+        
+        G1 --> G1A[March 2024 - 45%]
+        G1 --> G1B[August 2024]
+        G1 --> G1C[November 2024]
+        G1 --> G1D[December 2024]
+        
+        G3 --> G3A[Experience]
+        G3 --> G3B[Expertise]
+        G3 --> G3C[Authoritativeness]
+        G3 --> G3D[Trustworthiness]
+        
+        G4 --> G4A[LCP]
+        G4 --> G4B[INP/FID]
+        G4 --> G4C[CLS]
+    end
+    
+    subgraph Yandex["Яндекс Алгоритмы 2024-2025"]
+        Y1[Королев Июнь 2025]
+        Y2[Циолковский Август 2025]
+        Y3[YATI-X Y3/Y4]
+        Y4[Иволга]
+        Y5[Тайфун антиспам]
+        Y6[ИКС]
+        Y7[Омниканальная интеграция]
+        Y8[Нейрокогнитивное ранжирование]
+        
+        Y1 --> Y1A[Поведенческие факторы]
+        Y1 --> Y1B[UX критичен]
+        Y1 --> Y1C[Скорость TTFB]
+        
+        Y3 --> Y3A[Transformer + Diffusion]
+        Y3 --> Y3B[Видео анализ]
+        Y3 --> Y3C[Прогнозирование]
+        
+        Y7 --> Y7A[Яндекс.Такси]
+        Y7 --> Y7B[Яндекс.Карты]
+        Y7 --> Y7C[Яндекс.Метрика]
+        Y7 --> Y7D[Все сервисы]
+    end
+    
+    subgraph Common["Общие тренды"]
+        C1[Борьба с AI-спамом]
+        C2[Фокус на качество]
+        C3[Персонализация]
+        C4[Мобильная оптимизация]
+        C5[Экспертность обязательна]
+        C6[Поведенческие сигналы]
+    end
+    
+    Google --> Common
+    Yandex --> Common
+    
+    style Google fill:#4285f4,color:#fff
+    style Yandex fill:#fc0,color:#000
+    style Common fill:#34a853,color:#fff

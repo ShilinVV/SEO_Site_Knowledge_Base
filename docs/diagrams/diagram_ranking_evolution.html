@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Эволюция алгоритмов ранжирования</title>
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({ startOnLoad: true, theme: 'default' });
+    </script>
+</head>
+<body>
+    <div class="mermaid">
+graph TD
+    Start[Начало SEO эры 2000-2010] --> KeywordEra[Эра ключевых слов]
+    KeywordEra --> LinkEra[Эра ссылок 2010-2015]
+    LinkEra --> QualityEra[Эра качества 2015-2020]
+    QualityEra --> AIEra[Эра AI и интенций 2020-2025]
+    
+    KeywordEra --> KE1[Keyword Stuffing]
+    KeywordEra --> KE2[Meta Keywords]
+    KeywordEra --> KE3[Exact Match Domains]
+    
+    LinkEra --> LE1[PageRank доминирует]
+    LinkEra --> LE2[Массовая покупка ссылок]
+    LinkEra --> LE3[Penguin Update 2012]
+    
+    QualityEra --> QE1[Panda Update 2011]
+    QualityEra --> QE2[Mobile-First 2016]
+    QualityEra --> QE3[E-A-T концепция 2014]
+    QualityEra --> QE4[RankBrain 2015]
+    
+    AIEra --> AE1[BERT 2019]
+    AIEra --> AE2[Core Web Vitals 2020]
+    AIEra --> AE3[Helpful Content 2022]
+    AIEra --> AE4[E-E-A-T 2023]
+    AIEra --> AE5[AI Overviews 2024]
+    AIEra --> AE6[March 2024 Core Update]
+    
+    AIEra --> Future[Будущее 2025+]
+    Future --> F1[Глубокая персонализация]
+    Future --> F2[Нейрокогнитивное ранжирование]
+    Future --> F3[Омниканальная интеграция]
+    Future --> F4[Квантовые технологии]
+    
+    style Start fill:#e1f5ff
+    style KeywordEra fill:#fff4e1
+    style LinkEra fill:#ffe1f5
+    style QualityEra fill:#e1ffe1
+    style AIEra fill:#ffe1e1
+    style Future fill:#f5e1ff
+    </div></body></html>

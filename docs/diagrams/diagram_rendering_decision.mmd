@@ -1,0 +1,65 @@
+graph TD
+    Start([Выбор метода рендеринга<br/>для вашего проекта]) --> Question1{Нужна ли<br/>индексация в<br/>поисковых системах?}
+    
+    Question1 -->|Нет| CSR[✅ Client-Side Rendering CSR<br/>━━━━━━━━━━━━━━━━━━━━<br/>Используйте для:<br/>• Приватных дашбордов<br/>• Личных кабинетов<br/>• Внутренних приложений<br/>• Admin панелей<br/>━━━━━━━━━━━━━━━━━━━━<br/>Фреймворки:<br/>React SPA, Vue SPA, Angular]
+    
+    Question1 -->|Да| Question2{Контент<br/>меняется часто?}
+    
+    Question2 -->|Редко или никогда| Question3{Количество<br/>страниц?}
+    
+    Question3 -->|< 1000 страниц| SSG1[✅ Static Site Generation SSG<br/>━━━━━━━━━━━━━━━━━━━━<br/>⭐ ЛУЧШИЙ ВЫБОР ДЛЯ SEO<br/>━━━━━━━━━━━━━━━━━━━━<br/>Преимущества:<br/>• Максимальная скорость<br/>• Отличные Core Web Vitals<br/>• Низкая стоимость хостинга<br/>• Высокая безопасность<br/>━━━━━━━━━━━━━━━━━━━━<br/>Используйте для:<br/>• Блогов<br/>• Маркетинговых сайтов<br/>• Документации<br/>• Лендингов<br/>━━━━━━━━━━━━━━━━━━━━<br/>Фреймворки:<br/>Next.js, Gatsby, Astro, Hugo]
+    
+    Question3 -->|> 1000 страниц| Question4{Можно ли<br/>генерировать<br/>все страницы<br/>при сборке?}
+    
+    Question4 -->|Да, но долго| ISR[✅ Incremental Static<br/>Regeneration ISR<br/>━━━━━━━━━━━━━━━━━━━━<br/>⭐ ОТЛИЧНО ДЛЯ SEO<br/>━━━━━━━━━━━━━━━━━━━━<br/>Преимущества:<br/>• Скорость SSG<br/>• Масштабируемость<br/>• Обновление без пересборки<br/>• Баланс между SSG и SSR<br/>━━━━━━━━━━━━━━━━━━━━<br/>Используйте для:<br/>• E-commerce больших каталогов<br/>• Новостных сайтов<br/>• Сайтов с UGC<br/>• Миллионы страниц<br/>━━━━━━━━━━━━━━━━━━━━<br/>Фреймворки:<br/>Next.js, Nuxt 3<br/>━━━━━━━━━━━━━━━━━━━━<br/>Настройка:<br/>revalidate: 60 секунд - 24 часа]
+    
+    Question4 -->|Нет, слишком много| SSR1[✅ Server-Side Rendering SSR<br/>━━━━━━━━━━━━━━━━━━━━<br/>⭐ ОТЛИЧНО ДЛЯ SEO<br/>━━━━━━━━━━━━━━━━━━━━<br/>Преимущества:<br/>• Всегда актуальный контент<br/>• Персонализация<br/>• Хорошо для SEO<br/>━━━━━━━━━━━━━━━━━━━━<br/>Недостатки:<br/>• Выше нагрузка на сервер<br/>• Медленнее чем SSG<br/>━━━━━━━━━━━━━━━━━━━━<br/>Используйте для:<br/>• Персонализированного контента<br/>• Очень динамичных данных<br/>• Бесконечная генерация страниц<br/>━━━━━━━━━━━━━━━━━━━━<br/>Фреймворки:<br/>Next.js, Nuxt, SvelteKit]
+    
+    Question2 -->|Часто постоянно| Question5{Нужна<br/>персонализация<br/>для пользователей?}
+    
+    Question5 -->|Да| SSR2[✅ Server-Side Rendering SSR<br/>━━━━━━━━━━━━━━━━━━━━<br/>⭐ ОТЛИЧНО ДЛЯ SEO<br/>━━━━━━━━━━━━━━━━━━━━<br/>Используйте для:<br/>• Персонализированных рекомендаций<br/>• Контента на основе геолокации<br/>• A/B тестирования<br/>• Авторизованного контента<br/>━━━━━━━━━━━━━━━━━━━━<br/>Фреймворки:<br/>Next.js, Nuxt, Remix]
+    
+    Question5 -->|Нет| Question6{Контент<br/>обновляется<br/>по расписанию?}
+    
+    Question6 -->|Да, предсказуемо| ISR2[✅ Incremental Static<br/>Regeneration ISR<br/>━━━━━━━━━━━━━━━━━━━━<br/>⭐ ОТЛИЧНО ДЛЯ SEO<br/>━━━━━━━━━━━━━━━━━━━━<br/>Используйте для:<br/>• Новостей раз в час<br/>• Цен товаров раз в день<br/>• Статистики раз в неделю<br/>━━━━━━━━━━━━━━━━━━━━<br/>Настройка revalidate:<br/>• Новости: 60-300 сек<br/>• E-commerce: 3600 сек 1 час<br/>• Статистика: 86400 сек 24 часа]
+    
+    Question6 -->|Нет, непредсказуемо| SSR3[✅ Server-Side Rendering SSR<br/>━━━━━━━━━━━━━━━━━━━━<br/>⭐ ОТЛИЧНО ДЛЯ SEO<br/>━━━━━━━━━━━━━━━━━━━━<br/>Используйте для:<br/>• Real-time данных<br/>• Биржевых котировок<br/>• Спортивных результатов<br/>• Социальных сетей]
+    
+    Question2 -->|Периодически| Question7{Можно ли<br/>использовать<br/>кеширование?}
+    
+    Question7 -->|Да| Hybrid[✅ Гибридный подход<br/>━━━━━━━━━━━━━━━━━━━━<br/>⭐⭐⭐⭐⭐ РЕКОМЕНДУЕТСЯ<br/>━━━━━━━━━━━━━━━━━━━━<br/>Комбинируйте методы:<br/>━━━━━━━━━━━━━━━━━━━━<br/>SSG для:<br/>• Главная страница<br/>• О компании<br/>• Контакты<br/>━━━━━━━━━━━━━━━━━━━━<br/>ISR для:<br/>• Блог посты<br/>• Каталог товаров<br/>• Категории<br/>━━━━━━━━━━━━━━━━━━━━<br/>SSR для:<br/>• Поиск<br/>• Фильтры<br/>• Личный кабинет<br/>━━━━━━━━━━━━━━━━━━━━<br/>CSR для:<br/>• Корзина<br/>• Чат<br/>• Админка<br/>━━━━━━━━━━━━━━━━━━━━<br/>Фреймворки:<br/>Next.js идеален для этого]
+    
+    Question7 -->|Нет| SSR4[✅ Server-Side Rendering SSR<br/>с Edge Caching<br/>━━━━━━━━━━━━━━━━━━━━<br/>Используйте CDN:<br/>• Cloudflare<br/>• Vercel Edge<br/>• AWS CloudFront]
+    
+    SSG1 --> Recommendations[💡 Дополнительные рекомендации]
+    ISR --> Recommendations
+    ISR2 --> Recommendations
+    SSR1 --> Recommendations
+    SSR2 --> Recommendations
+    SSR3 --> Recommendations
+    SSR4 --> Recommendations
+    Hybrid --> Recommendations
+    CSR --> Recommendations
+    
+    Recommendations --> Rec1[1️⃣ Core Web Vitals<br/>Все методы кроме CSR отлично<br/>SSG > ISR > SSR > CSR]
+    
+    Rec1 --> Rec2[2️⃣ Стоимость хостинга<br/>SSG минимальная<br/>ISR низкая<br/>SSR средняя-высокая<br/>CSR минимальная]
+    
+    Rec2 --> Rec3[3️⃣ Время до первого байта TTFB<br/>SSG: < 50ms<br/>ISR: < 100ms<br/>SSR: 100-500ms<br/>CSR: < 50ms но пустой HTML]
+    
+    Rec3 --> Rec4[4️⃣ Масштабируемость<br/>SSG: Отлично<br/>ISR: Отлично<br/>SSR: Требует мощных серверов<br/>CSR: Отлично]
+    
+    Rec4 --> End([Выбор сделан!<br/>Начинайте разработку])
+    
+    style Start fill:#e1f5e1
+    style End fill:#e1f5e1
+    style SSG1 fill:#4caf50,color:#fff
+    style ISR fill:#9c27b0,color:#fff
+    style ISR2 fill:#9c27b0,color:#fff
+    style SSR1 fill:#2196f3,color:#fff
+    style SSR2 fill:#2196f3,color:#fff
+    style SSR3 fill:#2196f3,color:#fff
+    style SSR4 fill:#2196f3,color:#fff
+    style Hybrid fill:#ff9800,color:#fff
+    style CSR fill:#f44336,color:#fff
+    style Recommendations fill:#fff9c4
